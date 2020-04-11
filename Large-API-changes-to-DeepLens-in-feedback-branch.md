@@ -1,6 +1,6 @@
 **Updates**
 
-The last commit (on feedback) made large API changes to base DeepLens structures and will break most of the pre-existing code. This integrated the changes that were previously made on the sw-feedback branch and the feedback branch. It additionally modified the DataStream class significantly, adds an operator materialization, and changes functions to FullManager. Notable changes:
+The last commit (on feedback) made large API changes to base DeepLens structures and will break most of the pre-existing code. This integrated the changes that were previously made on the sw-feedback branch and the feedback branch. It additionally modified the DataStream class significantly, adds an operator materialization, and adds a PipelineManager, and changes select functions in FullManager. Notable changes:
 
 - DataStreams (including VideoStreams) are required to define how they are materialized with static functions. This encapsulates and hides the internal implementation within a DataStream. For example, we don't have to know that we are using cv2 in CVVideoStream to write/read a new stream at all, or if we use JSON to serialize a list.
 
