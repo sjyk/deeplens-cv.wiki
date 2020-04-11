@@ -43,7 +43,7 @@ for stream in streams1:
     queue.enqueue_datastream(stream, 'random_name1')
 
 pipeline = PipelineManager()
-pipeline.add_operator(Materialize(name,` self, args))
+pipeline.add_operator(Materialize(name, args))
 ```
 
 ....
@@ -71,7 +71,7 @@ clip = itertools.chain(clips)
 stream0 = itertools.chain(streams0)
 
 pipeline = PipelineManager()
-pipeline.add_operator(Materialize(name, self, args))
+pipeline.add_operator(Materialize(name, args))
 pipeline.update_videostream(clip)
 pipeline.add_datastream(streams0, 'random_name0')
 pipeline = pipeline.build()
