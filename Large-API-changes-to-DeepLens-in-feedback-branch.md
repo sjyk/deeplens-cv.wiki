@@ -49,15 +49,12 @@ pipeline.add_operator(Materialize(name,` self, args))
 ....
 
 ```
-stream = queue.dequeue_datastream('random_name1')
-vstream = queue.dequeue_videostream()
-features = queue.dequeue_datastream('random_name0')
-
-if user_defined_function(stream):
-    pipeline.update_videostream(vstream)
-    pipeline.add_datastream(features, 'random_name0')
-    results = pipeline.run()
-    pipeline.clear_streams()
+for vstream, streams in queue:
+    if user_defined_function(streams['random_name0']):
+        pipeline.update_videostream(vstream)
+        pipeline.add_datastream(streams['random_name1'], 'random_name1')
+        results = pipeline.run()
+        pipeline.clear_streams()
 ```
 
 **Example Use Case 2 of Pipeline(), PipelineManager() and itertools**
