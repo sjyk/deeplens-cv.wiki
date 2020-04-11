@@ -14,7 +14,7 @@ The last commit (on feedback) made large API changes to base DeepLens structures
 
 - put_streams() in FullStorageManager directly puts a VideoStream and a set of auxiliary DataStreams into the manager (note that the VideoStream doesn't have to be materialized - i.e. we don't need to actually store the video data). 
 
-- get() in FullStorageManager directly runs Sqlite queries on our database. This is in response to the fact that we had > 3 get functions  that wrapped around the queries with small differences, and we will likely come up with more variations during testing. We can change this at a later date for production if needed. (IMO, I think that it should stay like this we would be artificially restricting the power of our queries otherwise and SQL queries aren't too difficult).
+- get() in FullStorageManager directly runs Sqlite queries on our database. This is in response to the fact that we had > 3 get functions  that wrapped around the queries with small differences, and we will likely come up with more variations during testing. We can change this at a later date for production if needed or if we have a good idea of what queries we'll actually need after testing. (IMO, I think that it should stay like this we would be artificially restricting the power of our queries otherwise and SQL queries aren't too difficult).
 
 - Two new functions in FullStorageManager, create_vstream, create_dstream, directly creates VideoStreams (DataStreams) based on clip_id, video_name (and label).
 
