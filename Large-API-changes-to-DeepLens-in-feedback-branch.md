@@ -18,7 +18,7 @@ The last commit (on feedback) made large API changes to base DeepLens structures
 
 - Two new functions in FullStorageManager, create_vstream, create_dstream, directly creates VideoStreams (DataStreams) based on clip_id, video_name (and label).
 
-- New Materialize operator. Allows us to materialize intermediate (or end-result) streams in our Pipeline.(Note: Needs debugging once we actually fix all our previous code). This is an example of Operator and DataStream applications.
+- New Materialize operator. Allows us to materialize intermediate (or end-result) streams in our Pipeline.(Note: Needs debugging once we actually fix all our previous code). This is an example of Operator and DataStream applications, and hopefully, looking at the code for this will help clarify previous points.
 
 - DataQueue class. Allows us to queue up small VideoStream and DataStreams to be aligned into the Pipeline. A part of one of the two ways that the Pipeline API will be used. 
 
